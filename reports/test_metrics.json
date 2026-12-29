@@ -1,0 +1,78 @@
+{
+  "test_samples": 315,
+  "classes": [
+    "adenocarcinoma",
+    "large.cell.carcinoma",
+    "normal",
+    "squamous.cell.carcinoma"
+  ],
+  "accuracy": 0.8571428571428571,
+  "macro_precision": 0.8911261595547311,
+  "macro_recall": 0.8832788671023966,
+  "macro_f1": 0.8765633725109926,
+  "confusion_matrix": [
+    [
+      84,
+      4,
+      0,
+      32
+    ],
+    [
+      3,
+      44,
+      0,
+      4
+    ],
+    [
+      1,
+      0,
+      53,
+      0
+    ],
+    [
+      0,
+      1,
+      0,
+      89
+    ]
+  ],
+  "classification_report": {
+    "adenocarcinoma": {
+      "precision": 0.9545454545454546,
+      "recall": 0.7,
+      "f1-score": 0.8076923076923077,
+      "support": 120.0
+    },
+    "large.cell.carcinoma": {
+      "precision": 0.8979591836734694,
+      "recall": 0.8627450980392157,
+      "f1-score": 0.88,
+      "support": 51.0
+    },
+    "normal": {
+      "precision": 1.0,
+      "recall": 0.9814814814814815,
+      "f1-score": 0.9906542056074766,
+      "support": 54.0
+    },
+    "squamous.cell.carcinoma": {
+      "precision": 0.712,
+      "recall": 0.9888888888888889,
+      "f1-score": 0.827906976744186,
+      "support": 90.0
+    },
+    "accuracy": 0.8571428571428571,
+    "macro avg": {
+      "precision": 0.8911261595547311,
+      "recall": 0.8832788671023966,
+      "f1-score": 0.8765633725109926,
+      "support": 315.0
+    },
+    "weighted avg": {
+      "precision": 0.8838773743263539,
+      "recall": 0.8571428571428571,
+      "f1-score": 0.8565397839138331,
+      "support": 315.0
+    }
+  }
+}

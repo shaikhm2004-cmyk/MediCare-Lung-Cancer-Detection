@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>MediCare - Signup & Booking</title>
+    <link rel="stylesheet" href="book_appointments.css">
+</head>
+<body>
+    <div class="top-strip">
+     <div class="container top-strip-inner">
+      <div class="top-left">
+        <span>📍 Emergency Care | 24/7 Support</span>
+        <span>📞 +1 587-378-7574</span>
+      </div>
+      <div class="top-right">
+        <span>🕒 10:00am to 10:00pm</span>
+        <span>✉ shaikhm.2004@gmail.com</span>
+        <span>🌐 English</span>
+      </div>
+    </div>
+  </div>
+
+  <header class="header">
+    <div class="container nav-wrap">
+      <div class="brand">
+        <div class="brand-mark">⚕</div>
+        <div>
+          <h1>Medicare</h1>
+          <p>A Super Specialty Hospital</p>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <a href="index.html">Home</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="book_appointments.html" class="btn btn-outline">Book Appointment</a>
+        <a href="login.html" class="login-link">Login</a>
+      </div>
+    </div>
+  </header>
+
+<div class="section-head">
+  <h2>Book Your Appointment</h2>
+  <p>Register as a patient and schedule your visit with our specialists.</p>
+</div>
+
+<div class="booking-container">
+    <h2>Patient Signup</h2>
+    <form id="signupForm">
+        <input type="text" id="s_firstName" placeholder="First Name" required>
+        <input type="text" id="s_lastName" placeholder="Last Name" required>
+        <input type="date" id="s_dob" required>
+        <input type="email" id="s_email" placeholder="Email Address" required>
+        <input type="tel" id="s_phone" placeholder="Phone Number" required>
+
+        <button type="submit" class="btn">Sign Up</button>
+    </form>
+</div>
+
+<div class="booking-container">
+    <h2>Book Appointment</h2>
+    <form id="appointmentForm">
+        <input type="email" id="email" placeholder="Email (must be registered)" required>
+
+        <div class="date-group">
+            <label for="apptTime">Preferred Date & Time</label>
+            <input type="datetime-local" id="apptTime" required>
+        </div>
+
+        <textarea id="reason" placeholder="Reason for visit"></textarea>
+
+        <button type="submit" class="btn">Confirm Booking</button>
+    </form>
+
+</div>
+
+<p class="doctor-login-text">
+    Doctors click here to login: <a href="login.html">Login</a>
+</p>
+<script>
+const API_BASE_URL = window.API_BASE_URL || 'http://127.0.0.1:8000';
+/* ================= SIGNUP ================= */
+document.getElementById('signupForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const signupData = {
+        first_name: document.getElementById('s_firstName').value,
+        last_name: document.getElementById('s_lastName').value,
+        dob: document.getElementById('s_dob').value,
+        email: document.getElementById('s_email').value,
+        phone: document.getElementById('s_phone').value,
+        address: '', gender: null, medical_conditions: null
+    };
+
+    try {
+        const res = await fetch(`${API_BASE_URL}/create-patient`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(signupData)
+        });
+
+        const data = await res.json();
+
+        if (res.ok) {
+            document.getElementById('email').value = signupData.email;
+            alert("Signup successful! Now book appointment.");
+        } else {
+            alert("Signup failed: " + data.detail);
+        }
+
+    } catch (err) {
+        console.error(err);
+        alert("Signup error");
+    }
+});
+
+
+/* ================= BOOKING ================= */
+document.getElementById('appointmentForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const bookingData = {
+        email: document.getElementById('email').value,
+        appointment_time: document.getElementById('apptTime').value,
+        reason: document.getElementById('reason').value
+    };
+
+    try {
+        const res = await fetch(`${API_BASE_URL}/public-book-appointment`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(bookingData)
+        });
+
+        const data = await res.json();
+
+        if (res.ok) {
+            alert("Appointment booked successfully!");
+        } else {
+            alert("Booking failed: " + data.detail);
+        }
+
+    } catch (err) {
+        console.error(err);
+        alert("Booking error");
+    }
+});
+</script>
+
+</body>
+</html>
